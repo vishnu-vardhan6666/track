@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Tracker Dashboard</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome for mechanic symbols -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Chart.js for speedometer -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #1e1e2f;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #2c2c3c;
+    }
+    header i {
+      margin: 0 10px;
+      font-size: 2rem;
+      color: #f0ad4e;
+    }
+    .map-container {
+      height: 400px;
+      background: #333;
+    }
+    .control-panel, .gsm-panel {
+      background: #2c2c3c;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .btn-custom {
+      background: #f0ad4e;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with mechanic symbols -->
+  <header>
+    <i class="fas fa-wrench"></i>
+    <i class="fas fa-truck"></i>
+    <i class="fas fa-car"></i>
+    <i class="fas fa-motorcycle"></i>
+    <h2>Vehicle Tracker Dashboard</h2>
+  </header>
+
+  <div class="container-fluid mt-4">
+    <div class="row">
+      <!-- Map View Column -->
+      <div class="col-md-6">
+        <h4>Map View</h4>
+        <div id="map" class="map-container"></div>
+      </div>
+
+      <!-- Control Panel Column -->
+      <div class="col-md-3">
+        <h4>Vehicle Controls</h4>
+        <div class="control-panel">
+          <canvas id="speedometer" width="200" height="200"></canvas>
+          <p><strong>Speed:</strong> <span id="speed">0 km/h</span></p>
+          <p><strong>Temperature:</strong> <span id="temp">25°C</span></p>
+          <p><strong>Ignition:</strong> <span id="ignition">OFF</span></p>
+          <p><strong>Accident Detection:</strong> <span id="accident">None</span></p>
+          <button class="btn btn-custom" onclick="toggleIgnition()">Toggle Ignition</button>
+        </div>
+      </div>
+
+      <!-- GSM Recharge Column -->
+      <div class="col-md-3">
+        <h4>GSM SIM Recharge</h4>
+        <div class="gsm-panel">
+          <label for="trackerNum">Enter Tracker Number:</label>
+          <input type="text" id="trackerNum" class="form-control mb-2" placeholder="Tracker ID">
+          <button class="btn btn-custom" onclick="loadTracker()">Load Tracker</button>
+          <p id="rechargeStatus" class="mt-2"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Initialize Chart.js speedometer
+    const ctx = document.getElementById('speedometer').getContext('2d');
+    let speedChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Speed', 'Remaining'],
+        datasets: [{
+          data: [0, 100],
+          backgroundColor: ['#f0ad4e', '#444'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        circumference: 180,
+        rotation: 270,
+        cutout: '70%',
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false }
+        }
+      }
+    });
+
+    // Toggle ignition
+    function toggleIgnition() {
+      let ignition = document.getElementById("ignition");
+      ignition.textContent = ignition.textContent === "OFF" ? "ON" : "OFF";
+    }
+
+    // Load tracker data (simulate API call)
+    function loadTracker() {
+      let num = document.getElementById("trackerNum").value;
+      let status = document.getElementById("rechargeStatus");
+      if(num) {
+        status.textContent = "Tracker " + num + " data loaded!";
+        
+        // Simulated values (replace with real API later)
+        let speed = Math.floor(Math.random() * 100);
+        let temp = Math.floor(Math.random() * 40) + "°C";
+        let accident = Math.random() > 0.8 ? "Detected!" : "None";
+
+        // Update UI
+        document.getElementById("speed").textContent = speed + " km/h";
+        document.getElementById("temp").textContent = temp;
+        document.getElementById("accident").textContent = accident;
+
+        // Update speedometer chart
+        speedChart.data.datasets[0].data = [speed, 100 - speed];
+        speedChart.update();
+      } else {
+        status.textContent = "Please enter a valid tracker number.";
+      }
+    }
+
+    // Map placeholder
+    function initMap() {
+      document.getElementById("map").innerHTML = "<p style='text-align:center;padding-top:150px;'>[Map Integration Here]</p>";
+    }
+    initMap();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
